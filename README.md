@@ -10,6 +10,26 @@ every config file and script lives here and is deployed to the VMs with `scp`/`s
 - Jury Q&A: [`DEFENSE-NOTES.md`](DEFENSE-NOTES.md) — Live demo script (20/11): [`DEMO-CHECKLIST.md`](DEMO-CHECKLIST.md) — 5-min talk (27/11): [`PRESENTATION-27-11.md`](PRESENTATION-27-11.md)
 - Why things are the way they are: [`DECISIONS.md`](DECISIONS.md) — What needs a human: [`BLOCKERS.md`](BLOCKERS.md)
 
+## About
+
+A business-continuity (PCA / ISO 22301) lab built on three VMs: an **HAProxy** load balancer on RHEL 9 in front of
+**three Odoo 17 nodes** (Docker) sharing one **PostgreSQL 16** database with a streaming replica. Every claim is backed by a
+scripted, repeatable scenario and raw measurements:
+
+- **Availability** — a node is killed mid-traffic: detected in ~3–4.5 s, **0 failed user requests**, sessions kept.
+- **Maintenance without downtime** — rolling replacement of all three nodes with **0 errors**.
+- **Scalability** — 1 vs 3 nodes under k6 load, reported honestly (including where it does not help).
+- **Edge security** — TLS 1.2+, HSTS, per-IP rate limiting (HTTP 429), blocked admin paths, firewalld + `DOCKER-USER`, SELinux enforcing.
+- **Observability** — HAProxy stats, logs and Prometheus metrics with a Grafana dashboard.
+- **Database failover** — replica promotion with **RPO = 0** and Odoo back in ~6 s.
+
+## Demo
+
+▶️ **[Watch the demo video](docs/demo.mp4)** (MP4, ~75 MB — opens in GitHub's video player)
+
+Live run of the scenarios against `https://odoo.pca.lab`: node failure and failover through HAProxy, state changes in
+the stats page / Grafana, and the user-side probe staying green.
+
 ## Architecture
 
 ```mermaid

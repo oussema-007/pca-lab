@@ -30,6 +30,8 @@ scripted, repeatable scenario and raw measurements:
 Live run of the scenarios against `https://odoo.pca.lab`: node failure and failover through HAProxy, state changes in
 the stats page / Grafana, and the user-side probe staying green.
 
+📊 **Slides:** [Load balancer & continuity — Odoo HA (EN)](presentation/load-balancer-continuity-odoo-ha-en.pptx) (PowerPoint, 15 slides)
+
 ## Architecture
 
 ```mermaid
